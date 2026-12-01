@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wordsmith · Diamond Hands Development</title>
+  <meta name="description" content="Wordsmith: a vocabulary game. Pick the right definition, or work out a word's meaning from context clues. Kindergarten to Grade 12.">
+  <meta name="theme-color" content="#1f0d08">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap">
+  <link rel="stylesheet" href="css/kit.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <!-- Home -->
+  <section class="screen" data-screen="home">
+    <header class="top">
+      <div class="logo"><span class="logo__anvil" aria-hidden="true">⚒️</span><h1>Word<b>smith</b></h1></div>
+      <button type="button" class="icon-btn" data-mute></button>
+    </header>
+    <div class="wrap">
+      <div class="rank">
+        <div class="rank__badge" data-rank-icon>🔨</div>
+        <div class="rank__info">
+          <span class="rank__label">Your rank</span>
+          <b data-rank>Apprentice</b>
+          <div class="bar"><span data-rank-bar></span></div>
+          <p data-rank-next></p>
+        </div>
+      </div>
+
+      <h2 class="h">1 · Your grade</h2>
+      <div data-grades></div>
+
+      <h2 class="h">2 · Choose your forge</h2>
+      <div class="modes">
+        <button type="button" class="mode" data-play="define">
+          <span class="mode__icon" aria-hidden="true">📖</span>
+          <b>Definitions</b>
+          <span>See a word, pick its meaning from four choices.</span>
+        </button>
+        <button type="button" class="mode" data-play="context">
+          <span class="mode__icon" aria-hidden="true">🔍</span>
+          <b>Context Clues</b>
+          <span>Read a sentence or passage and work out what the highlighted word most likely means.</span>
+        </button>
+        <button type="button" class="mode mode--wide" data-play="mixed">
+          <span class="mode__icon" aria-hidden="true">🔥</span>
+          <b>Mixed Forge</b>
+          <span>Both kinds of question, shuffled together.</span>
+        </button>
+      </div>
+
+      <button type="button" class="link-btn" data-open-forge>🗡️ Your word forge <span data-forged-count></span></button>
+
+      <div class="classroom" data-classroom></div>
+      <p class="foot">A <a href="https://diamondhands89.github.io/Diamond-Hub/" target="_blank" rel="noopener">Diamond Hands</a> learning game · Progress saves in this browser.</p>
+    </div>
+  </section>
+
+  <!-- Round -->
+  <section class="screen" data-screen="round" hidden>
+    <div class="wrap">
+      <div class="subhead">
+        <button type="button" class="icon-btn" data-quit aria-label="End round">✕</button>
+        <div class="embers" data-embers></div>
+        <span class="streak" data-streak></span>
+      </div>
+      <article class="card">
+        <div class="card__top"><span class="card__kind" data-kind></span><button type="button" class="speak" data-speak aria-label="Read aloud">🔊 Read aloud</button></div>
+        <div class="card__body" data-body></div>
+        <p class="card__ask" data-ask></p>
+        <div class="choices" data-choices></div>
+        <div class="feedback" data-feedback aria-live="polite"></div>
+        <button type="button" class="btn btn--fire btn--block" data-next hidden>Next</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="screen" data-screen="results" hidden>
+    <div class="wrap center">
+      <div class="anvil-big" aria-hidden="true">⚒️</div>
+      <h2 class="results__title" data-r-title></h2>
+      <p class="muted" data-r-sub></p>
+      <div class="earn">
+        <div><b data-r-score></b><span>correct</span></div>
+        <div class="earn--cr"><b data-r-credits></b><span>Classroom Credits</span></div>
+      </div>
+      <p class="muted small" data-r-note></p>
+      <div class="forged" data-r-forged></div>
+      <div class="actions">
+        <button type="button" class="btn btn--fire" data-again>Forge again</button>
+        <button type="button" class="btn" data-go="home">Home</button>
+      </div>
+      <div class="recap" data-recap></div>
+    </div>
+  </section>
+
+  <!-- Forge -->
+  <section class="screen" data-screen="forge" hidden>
+    <div class="wrap">
+      <div class="subhead"><button type="button" class="icon-btn" data-go="home" aria-label="Back">←</button><h2>Word forge</h2></div>
+      <p class="muted">A word is <b>forged</b> once you get it right twice in a row. Tap a word to see its meaning.</p>
+      <div class="tabs" data-tabs role="tablist"></div>
+      <div class="wordlist" data-wordlist></div>
+    </div>
+  </section>
+</body>
+</html>
